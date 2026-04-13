@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СОР №7 — Строение атома | 9 класс</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f14;
+    --bg2: #13161e;
+    --bg3: #1a1e2a;
+    --card: #181c28;
+    --border: #2a2f42;
+    --text: #e8eaf6;
+    --muted: #8892b0;
+    --accent: #7c6fff;
+    --accent2: #00d4ff;
+    --neon-purple: #a855f7;
+    --neon-blue: #06b6d4;
+    --neon-green: #10b981;
+    --danger: #f87171;
+    --success: #34d399;
+    --timer-warn: #fbbf24;
+    --timer-danger: #f87171;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+    line-height: 1.6;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 780px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 0.25rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+
+  .field-group {
+    margin-bottom: 1.25rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  input[type="text"],
+  select {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 1rem;
+    padding: 0.65rem 1rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    caret-color: var(--accent2);
+    ime-mode: auto;
+  }
+
+  input[type="text"]:focus,
+  select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(124,111,255,0.2);
+  }
+
+  select option { background: var(--bg3); }
+
+  .btn-start {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 0.8rem;
+    background: linear-gradient(135deg, var(--accent), var(--neon-blue));
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .btn-start:hover { opacity: 0.9; }
+  .btn-start:active { transform: scale(0.98); }
+
+  .hidden { display: none !important; }
+
+  /* QUIZ */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .q-counter {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .q-counter span {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .timer-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .timer-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  #timer-display {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent2);
+    min-width: 38px;
+    text-align: right;
+    transition: color 0.3s;
+  }
+
+  #timer-display.warn { color: var(--timer-warn); }
+  #timer-display.danger {
+    color: var(--timer-danger);
+    animation: pulse 0.6s infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { opacity: 1; }
+    to { opacity: 0.4; }
+  }
+
+  .timer-bar-wrap {
+    width: 100%;
+    height: 4px;
+    background: var(--bg3);
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+
+  #timer-bar {
+    height: 100%;
+    background: var(--accent2);
+    border-radius: 4px;
+    transition: width 1s linear, background 0.3s;
+  }
+
+  .q-topic {
+    font-size: 0.75rem;
+    color: var(--neon-purple);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .q-hint {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .options-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    font-size: 0.97rem;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    line-height: 1.5;
+  }
+
+  .option-btn:hover {
+    border-color: #3a3f5a;
+    background: #1e2232;
+  }
+
+  .option-btn.selected {
+    border-color: var(--neon-purple);
+    background: rgba(168, 85, 247, 0.1);
+    box-shadow: 0 0 12px rgba(168,85,247,0.35), 0 0 24px rgba(168,85,247,0.15);
+    color: #d8b4fe;
+  }
+
+  .option-btn.correct {
+    border-color: var(--success);
+    background: rgba(52,211,153,0.1);
+    box-shadow: 0 0 12px rgba(52,211,153,0.3);
+    color: #6ee7b7;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: rgba(248,113,113,0.1);
+    box-shadow: 0 0 10px rgba(248,113,113,0.25);
+    color: #fca5a5;
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  /* Numeric input */
+  .numeric-wrap {
+    margin-bottom: 1.5rem;
+  }
+
+  .numeric-input {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 1rem;
+    padding: 0.65rem 1rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    caret-color: var(--accent2);
+    width: 240px;
+  }
+
+  .numeric-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(124,111,255,0.2);
+  }
+
+  .numeric-unit {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+    margin-left: 0.2rem;
+  }
+
+  .btn-next {
+    padding: 0.7rem 2rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    pointer-events: none;
+  }
+
+  .btn-next.active {
+    border-color: var(--neon-purple);
+    color: #d8b4fe;
+    box-shadow: 0 0 14px rgba(168,85,247,0.4), 0 0 30px rgba(168,85,247,0.15);
+    pointer-events: all;
+  }
+
+  .btn-next.active:hover {
+    background: rgba(168,85,247,0.1);
+  }
+
+  .btn-next.active:active {
+    transform: scale(0.97);
+  }
+
+  /* Progress */
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .dot.done { background: var(--success); border-color: var(--success); }
+  .dot.active { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 6px var(--accent); }
+  .dot.skipped { background: var(--muted); border-color: var(--muted); }
+
+  /* Results */
+  .result-card {
+    text-align: center;
+  }
+
+  .result-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--neon-purple), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .score-big {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+    margin: 1rem 0;
+    color: var(--text);
+  }
+
+  .score-big .total {
+    font-size: 2rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    text-align: left;
+  }
+
+  .result-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+  }
+
+  .result-item .ri-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.2rem;
+  }
+
+  .result-item .ri-val {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .grade-badge {
+    display: inline-block;
+    padding: 0.3rem 1.2rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .grade-5 { background: rgba(52,211,153,0.15); color: var(--success); border: 1px solid var(--success); box-shadow: 0 0 14px rgba(52,211,153,0.2); }
+  .grade-4 { background: rgba(96,165,250,0.15); color: #93c5fd; border: 1px solid #93c5fd; box-shadow: 0 0 14px rgba(96,165,250,0.2); }
+  .grade-3 { background: rgba(251,191,36,0.15); color: var(--timer-warn); border: 1px solid var(--timer-warn); box-shadow: 0 0 14px rgba(251,191,36,0.2); }
+  .grade-2 { background: rgba(248,113,113,0.15); color: var(--danger); border: 1px solid var(--danger); box-shadow: 0 0 14px rgba(248,113,113,0.2); }
+
+  .btn-retry {
+    margin-top: 1rem;
+    padding: 0.75rem 2.5rem;
+    background: linear-gradient(135deg, var(--accent), var(--neon-blue));
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .btn-retry:hover { opacity: 0.9; }
+  .btn-retry:active { transform: scale(0.98); }
+
+  .attempt-info {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 500px) {
+    .card { padding: 1.25rem; }
+    .result-grid { grid-template-columns: 1fr; }
+    .score-big { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>СОР №7 — Строение атома</h1>
+  <p class="subtitle">Физика · 9 класс · 11 вопросов · 90 сек/вопрос</p>
+
+  <!-- LOGIN SCREEN -->
+  <div id="screen-login" class="card">
+    <div class="field-group">
+      <label>Фамилия Имя</label>
+      <input type="text" id="inp-name" placeholder=" " autocomplete="off">
+    </div>
+    <div class="field-group">
+      <label>Класс</label>
+      <select id="inp-class">
+        <option value="">— Выберите класс —</option>
+        <option value="9 З" selected>9 З</option>
+        <option value="9 А">9 А</option>
+        <option value="9 Б">9 Б</option>
+        <option value="9 В">9 В</option>
+        <option value="9 Г">9 Г</option>
+      </select>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">Начать тест</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="screen-quiz" class="hidden">
+    <div class="quiz-header">
+      <div class="q-counter">Вопрос <span id="q-num">1</span> из <span id="q-total">11</span></div>
+      <div class="timer-wrap">
+        <span class="timer-label">Осталось:</span>
+        <span id="timer-display">1:30</span>
+      </div>
+    </div>
+    <div class="timer-bar-wrap"><div id="timer-bar" style="width:100%"></div></div>
+    <div class="progress-dots" id="progress-dots"></div>
+    <div class="card" style="padding:1.5rem;">
+      <div class="q-topic" id="q-topic"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-hint" id="q-hint"></div>
+      <div id="q-options"></div>
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">Далее →</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="screen-result" class="hidden card result-card">
+    <div class="result-title">Тест завершён!</div>
+    <div id="grade-badge-wrap"></div>
+    <div class="score-big"><span id="res-score">0</span><span class="total"> / <span id="res-total">11</span></span></div>
+    <div class="result-grid">
+      <div class="result-item"><div class="ri-label">Фамилия Имя</div><div class="ri-val" id="res-name">—</div></div>
+      <div class="result-item"><div class="ri-label">Класс</div><div class="ri-val" id="res-class">—</div></div>
+      <div class="result-item"><div class="ri-label">Баллы</div><div class="ri-val" id="res-pts">—</div></div>
+      <div class="result-item"><div class="ri-label">Попытка</div><div class="ri-val" id="res-attempt">—</div></div>
+    </div>
+    <div class="attempt-info" id="attempt-info"></div>
+    <button class="btn-retry" onclick="retryQuiz()">Попробовать ещё раз</button>
+  </div>
+</div>
+
+<script>
+const TOTAL_TIME = 90;
+const MAX_SCORE = 11;
+
+const questions = [
+  {
+    topic: "Тепловое излучение. Гипотеза Планка",
+    text: "Что такое тепловое (температурное) излучение?",
+    type: "choice",
+    options: [
+      "Излучение, испускаемое телом за счёт его внутренней тепловой энергии",
+      "Излучение, испускаемое только нагретыми металлами",
+      "Передача тепла через вакуум без испускания волн",
+      "Поглощение тела тепловых волн из окружающей среды"
+    ],
+    answer: 0
+  },
+  {
+    topic: "Тепловое излучение. Гипотеза Планка",
+    text: "В чём суть гипотезы Планка о световых квантах?",
+    type: "choice",
+    options: [
+      "Свет — непрерывная электромагнитная волна любой энергии",
+      "Энергия излучается и поглощается только порциями (квантами): E = hν",
+      "Квант — это частица с массой покоя, равной массе электрона",
+      "Длина волны кванта пропорциональна температуре тела"
+    ],
+    answer: 1
+  },
+  {
+    topic: "Тепловое излучение. Гипотеза Планка",
+    text: "Как называют абсолютно чёрное тело в физике?",
+    type: "choice",
+    options: [
+      "Тело, поглощающее всё падающее на него излучение (α = 1)",
+      "Тело чёрного цвета при комнатной температуре",
+      "Тело, не испускающее никакого излучения",
+      "Тело с нулевой теплоёмкостью"
+    ],
+    answer: 0
+  },
+  {
+    topic: "Явление фотоэффекта",
+    text: "Что такое фотоэффект?",
+    type: "choice",
+    options: [
+      "Нагрев проводника при пропускании тока",
+      "Выбивание электронов из вещества под действием света",
+      "Отражение света от зеркальной поверхности",
+      "Преломление света при переходе между средами"
+    ],
+    answer: 1
+  },
+  {
+    topic: "Явление фотоэффекта",
+    text: "Каким уравнением описывается внешний фотоэффект (уравнение Эйнштейна)?",
+    type: "choice",
+    options: [
+      "hν = A + mv²/2",
+      "E = mc²",
+      "F = qE",
+      "λ = h/mv"
+    ],
+    answer: 0
+  },
+  {
+    topic: "Рентгеновское излучение",
+    text: "Кто открыл рентгеновское излучение и в каком году?",
+    type: "choice",
+    options: [
+      "А. Беккерель, 1895",
+      "В. Рентген, 1895",
+      "М. Кюри, 1898",
+      "Э. Резерфорд, 1911"
+    ],
+    answer: 1
+  },
+  {
+    topic: "Рентгеновское излучение",
+    text: "Что является источником рентгеновского излучения в рентгеновской трубке?",
+    type: "choice",
+    options: [
+      "Радиоактивный распад анода",
+      "Торможение быстрых электронов на аноде",
+      "Ядерные реакции в катоде",
+      "Фотоэффект на поверхности анода"
+    ],
+    answer: 1
+  },
+  {
+    topic: "Радиоактивность. Опыт Резерфорда",
+    text: "Какие три вида излучений испускают радиоактивные вещества?",
+    type: "choice",
+    options: [
+      "Рентгеновское, ультрафиолетовое и инфракрасное",
+      "Α-излучение (ядра He-4), β-излучение (электроны) и γ-излучение (фотоны)",
+      "Протонное, нейтронное и позитронное",
+      "Световое, тепловое и звуковое"
+    ],
+    answer: 1
+  },
+  {
+    topic: "Радиоактивность. Опыт Резерфорда",
+    text: "Какой вывод о строении атома был сделан из опыта Резерфорда по рассеянию α-частиц?",
+    type: "choice",
+    options: [
+      "Атом — сплошной положительно заряженный шар (модель Томсона)",
+      "В центре атома находится малое плотное положительно заряженное ядро; электроны — на орбитах",
+      "Атом состоит только из нейтронов",
+      "Электроны равномерно распределены по всему объёму атома"
+    ],
+    answer: 1
+  },
+  {
+    topic: "Расчётная задача — Фотоэффект",
+    text: "Частота света, падающего на металл, равна ν = 8,0 · 10¹⁴ Гц. Работа выхода электрона А = 2,0 эВ. Постоянная Планка h = 6,63 · 10⁻³⁴ Дж·с. Найдите максимальную кинетическую энергию выбитого электрона (в эВ).",
+    type: "numeric",
+    hint: "Используйте уравнение Эйнштейна: Eк = hν − A. 1 эВ = 1,6·10⁻¹⁹ Дж",
+    answer: "1.3",
+    tolerance: 0.15,
+    unit: "эВ"
+  },
+  {
+    topic: "Расчётная задача — Квант энергии",
+    text: "Вычислите энергию кванта (фотона) зелёного света с длиной волны λ = 550 нм. Постоянная Планка h = 6,63 · 10⁻³⁴ Дж·с, скорость света c = 3 · 10⁸ м/с. Ответ выразите в 10⁻¹⁹ Дж (округлите до 0.1).",
+    type: "numeric",
+    hint: "E = hc/λ. Переведите λ в метры: 550 нм = 550·10⁻⁹ м",
+    answer: "3.6",
+    tolerance: 0.15,
+    unit: "× 10⁻¹⁹ Дж"
+  }
+];
+
+let state = {
+  name: "",
+  cls: "",
+  current: 0,
+  answers: [],
+  timerInterval: null,
+  timeLeft: TOTAL_TIME,
+  attempts: 0,
+  answered: false
+};
+
+function getAttempts(key) {
+  try { return parseInt(localStorage.getItem(key) || "0"); } catch(e) { return 0; }
+}
+function saveAttempts(key, val) {
+  try { localStorage.setItem(key, val); } catch(e) {}
+}
+
+function startQuiz() {
+  const name = document.getElementById("inp-name").value.trim();
+  const cls = document.getElementById("inp-class").value;
+  if (!name) { alert("Введите фамилию и имя!"); return; }
+  if (!cls) { alert("Выберите класс!"); return; }
+  state.name = name;
+  state.cls = cls;
+  state.current = 0;
+  state.answers = new Array(questions.length).fill(null);
+  state.answered = false;
+
+  const key = "attempts_" + name.replace(/\s+/g,"_").toLowerCase();
+  state.attempts = getAttempts(key) + 1;
+  saveAttempts(key, state.attempts);
+
+  document.getElementById("screen-login").classList.add("hidden");
+  document.getElementById("screen-quiz").classList.remove("hidden");
+  document.getElementById("q-total").textContent = questions.length;
+
+  buildDots();
+  showQuestion(0);
+}
+
+function buildDots() {
+  const wrap = document.getElementById("progress-dots");
+  wrap.innerHTML = "";
+  questions.forEach((_, i) => {
+    const d = document.createElement("div");
+    d.className = "dot" + (i === 0 ? " active" : "");
+    d.id = "dot-" + i;
+    wrap.appendChild(d);
+  });
+}
+
+function showQuestion(idx) {
+  state.current = idx;
+  state.answered = false;
+  const q = questions[idx];
+
+  document.getElementById("q-num").textContent = idx + 1;
+  document.getElementById("q-topic").textContent = q.topic;
+  document.getElementById("q-text").textContent = q.text;
+  document.getElementById("q-hint").textContent = q.hint || "";
+
+  const btnNext = document.getElementById("btn-next");
+  btnNext.classList.remove("active");
+
+  updateDots(idx);
+  renderOptions(q, idx);
+  startTimer();
+}
+
+function updateDots(current) {
+  questions.forEach((_, i) => {
+    const d = document.getElementById("dot-" + i);
+    if (!d) return;
+    d.className = "dot";
+    if (i < current) d.classList.add(state.answers[i] !== null ? "done" : "skipped");
+    else if (i === current) d.classList.add("active");
+  });
+}
+
+function renderOptions(q, idx) {
+  const wrap = document.getElementById("q-options");
+  wrap.innerHTML = "";
+
+  if (q.type === "choice") {
+    const ul = document.createElement("ul");
+    ul.className = "options-list";
+    q.options.forEach((opt, oi) => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = opt;
+      btn.dataset.oi = oi;
+      btn.onclick = function() { selectOption(idx, oi, this); };
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+    wrap.appendChild(ul);
+  } else {
+    const div = document.createElement("div");
+    div.className = "numeric-wrap";
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.inputMode = "decimal";
+    inp.className = "numeric-input";
+    inp.id = "num-inp";
+    inp.placeholder = "Введите ответ...";
+    inp.autocomplete = "off";
+    const unit = document.createElement("div");
+    unit.className = "numeric-unit";
+    unit.textContent = q.unit || "";
+    div.appendChild(inp);
+    div.appendChild(unit);
+    wrap.appendChild(div);
+    inp.addEventListener("input", function() {
+      const val = this.value.trim();
+      const btnNext = document.getElementById("btn-next");
+      if (val !== "") btnNext.classList.add("active");
+      else btnNext.classList.remove("active");
+      state.answers[idx] = val !== "" ? val : null;
+    });
+    inp.style.caretColor = "var(--accent2)";
+  }
+}
+
+function selectOption(idx, oi, btn) {
+  if (state.answered) return;
+  document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  state.answers[idx] = oi;
+  document.getElementById("btn-next").classList.add("active");
+}
+
+function startTimer() {
+  clearInterval(state.timerInterval);
+  state.timeLeft = TOTAL_TIME;
+  updateTimerUI();
+  state.timerInterval = setInterval(() => {
+    state.timeLeft--;
+    updateTimerUI();
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerInterval);
+      autoAdvance();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const t = state.timeLeft;
+  const m = Math.floor(t / 60);
+  const s = t % 60;
+  const el = document.getElementById("timer-display");
+  el.textContent = m + ":" + String(s).padStart(2, "0");
+  el.className = t <= 10 ? "danger" : t <= 25 ? "warn" : "";
+  const bar = document.getElementById("timer-bar");
+  const pct = (t / TOTAL_TIME) * 100;
+  bar.style.width = pct + "%";
+  bar.style.background = t <= 10 ? "var(--timer-danger)" : t <= 25 ? "var(--timer-warn)" : "var(--accent2)";
+}
+
+function autoAdvance() {
+  const q = questions[state.current];
+  if (q.type === "numeric") {
+    const inp = document.getElementById("num-inp");
+    if (inp && inp.value.trim()) state.answers[state.current] = inp.value.trim();
+  }
+  state.answered = true;
+  const btnNext = document.getElementById("btn-next");
+  btnNext.classList.remove("active");
+  setTimeout(() => {
+    if (state.current + 1 < questions.length) {
+      showQuestion(state.current + 1);
+    } else {
+      showResults();
+    }
+  }, 300);
+}
+
+function nextQuestion() {
+  clearInterval(state.timerInterval);
+  const q = questions[state.current];
+  if (q.type === "numeric") {
+    const inp = document.getElementById("num-inp");
+    if (inp && inp.value.trim()) state.answers[state.current] = inp.value.trim();
+  }
+  state.answered = true;
+  if (state.current + 1 < questions.length) {
+    showQuestion(state.current + 1);
+  } else {
+    showResults();
+  }
+}
+
+function calcScore() {
+  let score = 0;
+  questions.forEach((q, i) => {
+    const ans = state.answers[i];
+    if (ans === null || ans === undefined) return;
+    if (q.type === "choice") {
+      if (ans === q.answer) score++;
+    } else {
+      const val = parseFloat(String(ans).replace(",", "."));
+      const correct = parseFloat(q.answer);
+      if (!isNaN(val) && Math.abs(val - correct) <= (q.tolerance || 0.1)) score++;
+    }
+  });
+  return score;
+}
+
+function getGrade(score, total) {
+  const pct = score / total;
+  if (pct >= 0.85) return 5;
+  if (pct >= 0.7) return 4;
+  if (pct >= 0.5) return 3;
+  return 2;
+}
+
+function showResults() {
+  clearInterval(state.timerInterval);
+  const score = calcScore();
+  const grade = getGrade(score, questions.length);
+  const gradeLabels = { 5: "Отлично — «5»", 4: "Хорошо — «4»", 3: "Удовлетворительно — «3»", 2: "Неудовлетворительно — «2»" };
+  const gradeCls = { 5: "grade-5", 4: "grade-4", 3: "grade-3", 2: "grade-2" };
+
+  document.getElementById("screen-quiz").classList.add("hidden");
+  const res = document.getElementById("screen-result");
+  res.classList.remove("hidden");
+
+  document.getElementById("res-score").textContent = score;
+  document.getElementById("res-total").textContent = questions.length;
+  document.getElementById("res-name").textContent = state.name;
+  document.getElementById("res-class").textContent = state.cls;
+  document.getElementById("res-pts").textContent = score + " / " + questions.length;
+  document.getElementById("res-attempt").textContent = "№ " + state.attempts;
+  document.getElementById("attempt-info").textContent =
+    "Дата: " + new Date().toLocaleString("ru-RU", { day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit" });
+
+  document.getElementById("grade-badge-wrap").innerHTML =
+    '<span class="grade-badge ' + gradeCls[grade] + '">' + gradeLabels[grade] + '</span>';
+
+  sendToSheet(state.name, state.cls, score, questions.length, state.attempts);
+}
+
+function retryQuiz() {
+  document.getElementById("screen-result").classList.add("hidden");
+  document.getElementById("screen-login").classList.remove("hidden");
+}
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzeTaaa-Vi-ipVvxSJqKR9W4LepH55Si5Bgd3kKHZvQ3ekkRfZlyohd12hRxNJl4JcZsw/exec";
+
+function sendToSheet(name, cls, score, total, attempt) {
+  const params = new URLSearchParams({
+    name, cls,
+    score: score + " / " + total,
+    attempt: attempt,
+    date: new Date().toLocaleString("ru-RU")
+  });
+  fetch(SCRIPT_URL + "?" + params.toString(), { method: "GET", mode: "no-cors" })
+    .catch(() => {});
+}
+</script>
+</body>
+</html>
